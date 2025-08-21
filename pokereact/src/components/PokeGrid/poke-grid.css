@@ -1,0 +1,163 @@
+:root {
+  --color-border-dark: #000000;
+  --color-shadow-light: rgba(255, 255, 255, 0.2);
+  --color-shadow-dark: rgba(0, 0, 0, 0.5);
+  --color-landing-main-frame: #e76360;
+  --color-landing-inner-frame: #e76360;
+
+  
+  --color-landing-button-base: #29465a;
+  --color-landing-button-hover: #2563eb;
+
+  --color-border-dark: #000000;
+  --color-shadow-light: rgba(255, 255, 255, 0.2);
+  --color-shadow-dark: rgba(0, 0, 0, 0.5);
+  
+  --color-poke-background: #1a202c;
+  --color-poke-main-frame: #eb8f90;
+  --color-poke-inner-frame: #101a1a;
+  --color-poke-favorites-light: #ff0077;
+  --color-scroll-track: #f1f1f1;
+  --color-scroll-thumb: #888;
+  --color-scroll-thumb-hover: #555;
+
+  --color-button-base: #eb8f90;
+  --color-button-shadow-inset: rgba(255, 255, 255, 0.2);
+  --color-button-shadow-inset-dark: rgba(0, 0, 0, 0.5);
+  --color-button-active-shadow: rgba(0, 0, 0, 0.2);
+}
+
+:root {
+  --borde-sin: none;
+  --borde-delgado: 1px solid var(--color-border-dark);
+  --borde-grueso: 2px solid var(--color-border-dark);
+}
+
+.screen-frame {
+  position: relative;
+  width: 95%;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  display: flex;
+  flex-direction: column;
+}
+
+.poke-screen-frame-style {
+  background-color: var(--color-poke-main-frame);
+  border: var(--borde-delgado);
+  border-radius: 20px;
+  box-shadow: 0 10px 25px var(--color-shadow-dark);
+}
+
+.poke-inner-frame-style {
+  position: relative;
+  background-color: var(--color-poke-inner-frame);
+  border-radius: 20px;
+  box-shadow: inset 0 2px 5px var(--color-shadow-dark), inset 0 -2px 5px var(--color-shadow-light);
+}
+
+.favorites-light {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  height: 100%;
+  background: var(--color-poke-favorites-light);
+  border-radius: 9999px;
+  box-shadow: 0 0 10px var(--color-poke-favorites-light), 0 0 20px var(--color-poke-favorites-light), 0 0 30px var(--color-poke-favorites-light);
+  animation: glow-pulse 1.5s infinite alternate;
+  z-index: -1;
+}
+
+.pokegrid-button {
+  background-color: var(--color-button-base);
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  border: var(--borde-grueso);
+  box-shadow: inset 0 0 5px var(--color-button-shadow-inset), inset 0 0 10px var(--color-button-shadow-inset-dark);
+  cursor: pointer;
+  transition: all 0.1s ease-in-out;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pokegrid-button:hover {
+  transform: scale(1.1);
+  box-shadow: inset 0 0 5px rgba(255, 255, 255, 0.3), inset 0 0 15px rgba(0, 0, 0, 0.6);
+}
+
+.pokegrid-button:active {
+  transform: scale(0.95);
+}
+
+.pokegrid-button.is-favorite {
+  animation: shine-pulse 1.5s infinite;
+  box-shadow: 0 0 15px var(--color-poke-favorites-light), inset 0 0 10px var(--color-button-shadow-inset);
+}
+
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes glow-pulse {
+  from {
+    opacity: 0.5;
+    transform: translate(-50%, -50%) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.05);
+  }
+}
+
+@keyframes shine-pulse {
+  0% {
+    box-shadow: 0 0 15px var(--color-poke-favorites-light), inset 0 0 10px rgba(255, 255, 255, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 25px var(--color-poke-favorites-light), inset 0 0 15px rgba(255, 255, 255, 0.7);
+  }
+  100% {
+    box-shadow: 0 0 15px var(--color-poke-favorites-light), inset 0 0 10px rgba(255, 255, 255, 0.5);
+  }
+}
+
+.animate-bob {
+  animation: bob 0.7s ease-in-out infinite;
+}
+
+.pokemon-list-container {
+  overflow-y: scroll;
+}
+
+.pokemon-list-container::-webkit-scrollbar {
+  width: 10px;
+}
+
+.pokemon-list-container::-webkit-scrollbar-track {
+  background: var(--color-scroll-track);
+  border-radius: 10px;
+}
+
+.pokemon-list-container::-webkit-scrollbar-thumb {
+  background-color: var(--color-scroll-thumb);
+  border-radius: 10px;
+  border: var(--borde-grueso) var(--color-scroll-track);
+}
+
+.pokemon-list-container::-webkit-scrollbar-thumb:hover {
+  background: var(--color-scroll-thumb-hover);
+}
+
+.pokemon-list-container {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-scroll-thumb) var(--color-scroll-track);
+}
+.grid > :first-child {
+  grid-column-start: 1;
+}

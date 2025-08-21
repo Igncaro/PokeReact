@@ -1,0 +1,157 @@
+:root {
+  --color-border-dark: #000000;
+  --color-shadow-light: rgba(255, 255, 255, 0.2);
+  --color-shadow-dark: rgba(0, 0, 0, 0.5);
+
+  --color-landing-main-frame: #eb8f90;
+  --color-landing-inner-frame: #e76360;
+  --color-landing-button-base: #53c169;
+  --color-landing-button-hover: #2563eb;
+  --color-landing-blue-light: #3b82f6;
+  --color-landing-green-light: #22c55e;
+}
+
+:root {
+  --borde-delgado: 1px solid var(--color-border-dark);
+  --borde-grueso: 2px solid var(--color-border-dark);
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  margin: 0;
+  padding: 0;
+  overflow-y: hidden;
+}
+
+.no-pointer-events {
+  pointer-events: none;
+}
+
+@keyframes screen-open-kf {
+  0% { transform: perspective(1000px) rotateX(90deg) scale(1); opacity: 1; }
+  100% { transform: perspective(1000px) rotateX(0deg) scale(1); opacity: 1; }
+}
+.screen-open {
+  animation: screen-open-kf 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+  transform-origin: center top;
+}
+
+@keyframes screen-close-kf {
+  0% { transform: perspective(1000px) rotateX(0deg) scale(1); opacity: 1; }
+  100% { transform: perspective(1000px) rotateX(90deg) scale(1); opacity: 1; }
+}
+.screen-close {
+  animation: screen-close-kf 1.5s cubic-bezier(0.55, 0.085, 0.68, 0.53) forwards;
+  transform-origin: center top;
+}
+@keyframes pulse-glow {
+  0%, 100% { opacity: 1; box-shadow: 0 0 8px 2px var(--color-landing-green-light); }
+  50% { opacity: 0.2; box-shadow: none; }
+}
+
+.full-screen-cover {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.middle-screen-frame {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-landing-main-frame);
+  border: var(--borde-grueso);
+  border-radius: 20px;
+  box-shadow: 0 10px 25px var(--color-shadow-dark);
+}
+.inner-screen {
+  position: relative;
+  width: 95%;
+  height: 95%;
+  background-color: var(--color-landing-inner-frame);
+  border-radius: 20px;
+  box-shadow: 0 10px 25px var(--color-shadow-light);
+}
+
+.button-cavity {
+  background-color: var(--color-landing-inner-frame);
+  padding: 1rem;
+  border-radius: 9999px;
+  box-shadow: inset 0 2px 5px var(--color-shadow-dark), inset 0 -2px 5px var(--color-shadow-light);
+}
+.start-button {
+  padding: 1rem 2rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: white;
+  background-color: var(--color-landing-button-base);
+  border-radius: 9999px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+.start-button:hover {
+  background-color: var(--color-landing-button-hover);
+  transform: scale(1.05);
+}
+.start-button:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.hinges-container {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 10%;
+}
+.top-hinge-container {
+  width: 12%;
+  height: 25px;
+  background-color: var(--color-landing-inner-frame);
+  border-bottom-left-radius: 10px;
+  border-bottom-right-radius: 10px;
+  box-shadow: inset 0 2px 5px var(--color-shadow-dark), inset 0 -2px 5px var(--color-shadow-light);
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+.top-hinge-raised {
+  width: 90%;
+  height: 100%;
+  background-color: var(--color-landing-inner-frame);
+  border-bottom-left-radius: 10px;
+  border-bottom-right-radius: 10px;
+  box-shadow: 0 2px 5px var(--color-shadow-dark), 0 -2px 5px var(--color-shadow-light);
+}
+
+.bottom-lights-container {
+  position: absolute;
+  bottom: 2rem;
+  left: 2rem;
+  display: flex;
+  gap: 0.5rem;
+}
+.indicator-light {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  box-shadow: inset 0 2px 2px var(--color-shadow-dark), inset 0 -2px 2px var(--color-shadow-light);
+}
+.blue-light {
+  background-color: var(--color-landing-blue-light);
+  box-shadow: 0 0 8px 2px var(--color-landing-blue-light);
+}
+.green-light {
+  background-color: var(--color-landing-green-light);
+  animation: pulse-glow 1.5s infinite step-end;
+}
